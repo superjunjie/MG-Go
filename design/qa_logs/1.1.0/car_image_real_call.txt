@@ -1,0 +1,8 @@
+Official car image endpoint real-account test (2026-12-31, user session in local web-verify)
+Flow: user logged in via web-verify (loginV2 OK, login chances 1/1 -> 0), token exchange OK, vehicles query OK (Zone fallback), first vehicle selected.
+Request: POST http://127.0.0.1:8791/api/vehicle-image -> upstream GET https://mp.ebanma.com/app-mp/vehicle/2.0/getImgResourceByVinWithOstype?data=[redacted]
+Result: HTTP 200, body err_resp.code=14106, msg="请求失败，请重试"; no data.url.
+Same-session legacy findBoundVehicleList: HTTP 200, code=14102 "登录已失效"; Zone currentVehicle: 200.
+Interpretation (hypothesis, not confirmed): legacy mp endpoints likely require a token obtained from mp gateway login (e.g. SMS login) rather than swapToken/saicUserId from loginV2 + getOutSideServiceToken. App does not implement mp SMS login.
+Outcome: official car image NOT obtained; dashboard keeps original self-drawn MG car illustration.
+Session cleared by restarting web-verify; no token/VIN/full URL written to repo or logs.

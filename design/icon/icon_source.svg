@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101E27"/>
+      <stop offset="0.52" stop-color="#0A141B"/>
+      <stop offset="1" stop-color="#050A0E"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="0.24" cy="0.2" r="0.72">
+      <stop offset="0" stop-color="#3FE0B5" stop-opacity="0.30"/>
+      <stop offset="0.45" stop-color="#3FE0B5" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#3FE0B5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="0.84" cy="0.86" r="0.62">
+      <stop offset="0" stop-color="#FF9455" stop-opacity="0.26"/>
+      <stop offset="0.5" stop-color="#FF9455" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FF9455" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gGrad" x1="0.08" y1="0.12" x2="0.86" y2="0.9">
+      <stop offset="0" stop-color="#A6FDE9"/>
+      <stop offset="0.35" stop-color="#4BE8C0"/>
+      <stop offset="0.76" stop-color="#2BCBA5"/>
+      <stop offset="1" stop-color="#12A98B"/>
+    </linearGradient>
+    <linearGradient id="oGrad" x1="0.22" y1="0.04" x2="0.78" y2="0.98">
+      <stop offset="0" stop-color="#FFE2B4"/>
+      <stop offset="0.32" stop-color="#FFB877"/>
+      <stop offset="0.66" stop-color="#FF9455"/>
+      <stop offset="1" stop-color="#FF6B3D"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFF6E2"/>
+      <stop offset="0.42" stop-color="#FFC77A"/>
+      <stop offset="1" stop-color="#FF9455"/>
+    </linearGradient>
+    <linearGradient id="baseline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3FE0B5" stop-opacity="0.05"/>
+      <stop offset="0.25" stop-color="#3FE0B5" stop-opacity="0.95"/>
+      <stop offset="0.72" stop-color="#FFB454" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FF9455" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="markShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- 深夜石墨底 + 双侧微光（满幅方形，启动器负责圆角/圆形遮罩） -->
+  <g>
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#glowTeal)"/>
+    <rect width="1024" height="1024" fill="url(#glowOrange)"/>
+    <!-- 极细的等高线装饰：能量波纹 -->
+    <g fill="none" stroke="#8FB6C8" stroke-opacity="0.055" stroke-width="2">
+      <circle cx="856" cy="828" r="150"/>
+      <circle cx="856" cy="828" r="216"/>
+      <circle cx="856" cy="828" r="282"/>
+    </g>
+    <g fill="none" stroke="#8FB6C8" stroke-opacity="0.04" stroke-width="2">
+      <circle cx="196" cy="196" r="118"/>
+      <circle cx="196" cy="196" r="176"/>
+    </g>
+    <!-- 内描边（视觉圆角提示，非裁切） -->
+    <rect x="18" y="18" width="988" height="988" rx="216" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="3"/>
+  </g>
+
+  <!-- 字标：青绿 G + 暖橙 O（环内闪电） -->
+  <g transform="translate(0,-58)">
+    <!-- 柔光 -->
+    <g filter="url(#softGlow)" opacity="0.34">
+      <path d="M 404 409 A 132 132 0 1 0 425.5 531 L 425.5 486 L 298 486" fill="none" stroke="#3FE0B5" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="716" cy="490" r="138" fill="none" stroke="#FF9455" stroke-width="92"/>
+    </g>
+    <g filter="url(#markShadow)">
+      <!-- G：圆弧 + 右侧横杠 -->
+      <path d="M 404 409 A 132 132 0 1 0 425.5 531 L 425.5 486 L 298 486" fill="none" stroke="url(#gGrad)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- O：暖橙能量环 -->
+      <circle cx="716" cy="490" r="138" fill="none" stroke="url(#oGrad)" stroke-width="92"/>
+    </g>
+    <!-- G 高光弧 -->
+    <path d="M 262 360 A 148 148 0 0 1 352 328" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="13" stroke-linecap="round"/>
+    <!-- O 内闪电 -->
+    <g transform="translate(716,490) scale(0.86)">
+      <polygon points="17,-86 53,-86 15,-12 51,-12 -39,88 -15,14 -53,14" fill="url(#boltGrad)" stroke="#5A2410" stroke-opacity="0.35" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <!-- O 内圈柔光 -->
+    <circle cx="716" cy="490" r="52" fill="none" stroke="#FFE3C2" stroke-opacity="0.20" stroke-width="10"/>
+    <!-- 能量基线 + 三个电量刻度 -->
+    <rect x="214" y="884" width="596" height="20" rx="10" fill="url(#baseline)"/>
+    <g fill="#3FE0B5">
+      <circle cx="240" cy="894" r="30" fill="#3FE0B5" fill-opacity="0.12"/>
+      <circle cx="240" cy="894" r="12" fill="#3FE0B5"/>
+    </g>
+    <g fill="#FF9455">
+      <circle cx="786" cy="894" r="30" fill="#FF9455" fill-opacity="0.14"/>
+      <circle cx="786" cy="894" r="12" fill="#FF9455"/>
+    </g>
+    <!-- 顶部小火花（四芒星），点亮「GO」 -->
+    <g transform="translate(866,250)">
+      <path d="M 0 -34 C 4 -12 12 -4 34 0 C 12 4 4 12 0 34 C -4 12 -12 4 -34 0 C -12 -4 -4 -12 0 -34 Z" fill="#FFB454"/>
+    </g>
+  </g>
+</svg>

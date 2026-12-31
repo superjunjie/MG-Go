@@ -1,0 +1,7 @@
+2026-12-31 (v1.3.0+5):
+flutter test --no-pub -> 253 passed, 0 failed.
+flutter analyze --no-pub --no-fatal-infos -> 0 error / 0 warning / 20 info.
+node --test amap-verify/test.mjs -> 11 passed.
+release APK: 57,724,735 bytes; sha256 67291102f86631e721ae70ea1a00bffe014bbac2e81da9a68401e23831706824
+debug APK: 188,897,146 bytes; sha256 290627032a7e12106eb46c867cf385e4fb9114d014abc69c9357cd20bc909fe6
+screenshots: 18 x 1080x2400 unique md5.

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFDFF"/>
+      <stop offset="0.28" stop-color="#E6EFF8"/>
+      <stop offset="0.58" stop-color="#C6D7E8"/>
+      <stop offset="0.82" stop-color="#A3BACE"/>
+      <stop offset="1" stop-color="#7E99B3"/>
+    </linearGradient>
+    <linearGradient id="bodySide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.38" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="0.72" stop-color="#5F7C98" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#40566C"/>
+      <stop offset="0.45" stop-color="#1E2D3D"/>
+      <stop offset="1" stop-color="#0D151E"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4A5A"/>
+      <stop offset="0.5" stop-color="#18222D"/>
+      <stop offset="1" stop-color="#0C1219"/>
+    </linearGradient>
+    <linearGradient id="tire" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3C4650"/>
+      <stop offset="0.45" stop-color="#1B222A"/>
+      <stop offset="1" stop-color="#080B0F"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F7FA"/>
+      <stop offset="0.5" stop-color="#B8C4D0"/>
+      <stop offset="1" stop-color="#6E7D8C"/>
+    </linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#CFE6FF"/>
+      <stop offset="1" stop-color="#6FA8E8"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8C1D24"/>
+      <stop offset="0.6" stop-color="#E0474D"/>
+      <stop offset="1" stop-color="#FF8A80"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#25425E" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#25425E" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#25425E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="bodyClip">
+      <path d="M196 760 C162 722 158 662 198 620 L250 590 C330 558 430 538 520 524 C572 498 612 454 672 420 C762 388 922 384 1022 400 C1102 414 1172 458 1242 500 C1312 512 1382 532 1426 570 C1466 602 1480 666 1454 722 L1438 776 L1332 788 L1286 788 L1210 788 L1140 788 L500 788 L430 788 L340 788 L250 788 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="820" cy="862" rx="640" ry="52" fill="url(#shadow)" filter="url(#soft)"/>
+  <ellipse cx="820" cy="848" rx="500" ry="24" fill="#25425E" opacity="0.16" filter="url(#soft)"/>
+
+  <!-- 车身主体 -->
+  <path d="M196 760 C162 722 158 662 198 620 L250 590 C330 558 430 538 520 524 C572 498 612 454 672 420 C762 388 922 384 1022 400 C1102 414 1172 458 1242 500 C1312 512 1382 532 1426 570 C1466 602 1480 666 1454 722 L1438 776 L1332 788 L1286 788 L1210 788 L1140 788 L500 788 L430 788 L340 788 L250 788 Z" fill="url(#body)"/>
+  <path d="M196 760 C162 722 158 662 198 620 L250 590 C330 558 430 538 520 524 C572 498 612 454 672 420 C762 388 922 384 1022 400 C1102 414 1172 458 1242 500 C1312 512 1382 532 1426 570 C1466 602 1480 666 1454 722 L1438 776 L1332 788 L1286 788 L1210 788 L1140 788 L500 788 L430 788 L340 788 L250 788 Z" fill="url(#bodySide)"/>
+
+  <!-- 车身侧面高光与折线 -->
+  <path d="M300 610 C430 566 560 548 720 540 L1250 536" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round"/>
+  <path d="M470 690 C620 660 850 654 1080 668 C1200 676 1300 700 1380 724" fill="none" stroke="#6E88A2" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M520 768 L1330 768" stroke="#41586E" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- 黑色车顶 -->
+  <path d="M648 440 C730 402 900 384 1030 398 C1104 408 1180 452 1248 500 L1212 520 C1152 480 1086 454 1010 444 C900 432 766 448 690 480 Z" fill="url(#roof)"/>
+  <path d="M700 412 C800 390 930 386 1020 398" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 车窗玻璃 -->
+  <path d="M704 540 L770 464 C840 448 900 446 962 450 L994 454 L1002 548 Z" fill="url(#glass)"/>
+  <path d="M1018 550 L1026 454 C1060 452 1096 458 1128 470 C1160 484 1184 504 1198 526 L1206 550 Z" fill="url(#glass)"/>
+  <path d="M720 530 L778 472 C830 460 880 456 930 458" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1040 466 C1070 466 1098 472 1122 482" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+  <!-- 后视镜 -->
+  <path d="M682 512 C676 492 690 484 708 488 L742 498 C752 502 752 518 738 522 L704 524 C692 524 684 520 682 512 Z" fill="#15202B"/>
+
+  <!-- 车门缝与把手 -->
+  <path d="M742 552 C736 610 736 690 748 780" fill="none" stroke="#587089" stroke-opacity="0.55" stroke-width="3.5"/>
+  <path d="M1000 552 C992 615 994 694 1008 782" fill="none" stroke="#587089" stroke-opacity="0.55" stroke-width="3.5"/>
+  <path d="M1228 548 C1250 600 1258 670 1248 742" fill="none" stroke="#587089" stroke-opacity="0.35" stroke-width="3"/>
+  <rect x="866" y="590" width="84" height="17" rx="8.5" fill="#4F6B86" opacity="0.85"/>
+  <rect x="1118" y="592" width="84" height="17" rx="8.5" fill="#4F6B86" opacity="0.85"/>
+
+  <!-- 前灯 -->
+  <path d="M208 606 C244 582 302 566 360 560 L372 586 C312 594 258 612 226 634 Z" fill="#1A2734"/>
+  <path d="M220 610 C254 590 302 576 350 570 L356 582 C308 588 260 604 232 622 Z" fill="url(#lamp)"/>
+  <path d="M214 676 C240 682 274 690 306 692 L302 730 C262 724 226 710 200 694 Z" fill="#16212C"/>
+  <path d="M200 694 C226 710 262 724 302 730 L300 762 L196 760 C176 742 172 716 182 700 Z" fill="#1A2632"/>
+
+  <!-- 尾灯 -->
+  <path d="M1368 552 C1408 560 1440 584 1456 612 L1448 646 C1428 610 1396 586 1350 572 Z" fill="url(#tail)"/>
+  <path d="M1402 640 C1428 660 1438 694 1432 726 L1404 738 C1414 706 1408 672 1386 650 Z" fill="#1A2632"/>
+
+  <!-- 轮拱与轮胎 -->
+  <circle cx="470" cy="746" r="132" fill="#0E1720"/>
+  <circle cx="1190" cy="746" r="132" fill="#0E1720"/>
+  <g>
+    <circle cx="470" cy="746" r="110" fill="url(#tire)"/>
+    <circle cx="470" cy="746" r="76" fill="url(#rim)"/>
+    <circle cx="470" cy="746" r="68" fill="#2A3643"/>
+    <g stroke="#DDE6EF" stroke-width="15" stroke-linecap="round" opacity="0.95">
+      <line x1="470" y1="684" x2="470" y2="808"/>
+      <line x1="417" y1="715" x2="523" y2="777"/>
+      <line x1="417" y1="777" x2="523" y2="715"/>
+      <line x1="408" y1="746" x2="532" y2="746"/>
+      <line x1="470" y1="692" x2="470" y2="800"/>
+    </g>
+    <circle cx="470" cy="746" r="73" fill="none" stroke="#E9F0F6" stroke-width="7" opacity="0.85"/>
+    <circle cx="470" cy="746" r="20" fill="#E6EDF4"/>
+    <circle cx="470" cy="746" r="10" fill="#8595A5"/>
+  </g>
+  <g>
+    <circle cx="1190" cy="746" r="110" fill="url(#tire)"/>
+    <circle cx="1190" cy="746" r="76" fill="url(#rim)"/>
+    <circle cx="1190" cy="746" r="68" fill="#2A3643"/>
+    <g stroke="#DDE6EF" stroke-width="15" stroke-linecap="round" opacity="0.95">
+      <line x1="1190" y1="684" x2="1190" y2="808"/>
+      <line x1="1137" y1="715" x2="1243" y2="777"/>
+      <line x1="1137" y1="777" x2="1243" y2="715"/>
+      <line x1="1128" y1="746" x2="1252" y2="746"/>
+      <line x1="1190" y1="692" x2="1190" y2="800"/>
+    </g>
+    <circle cx="1190" cy="746" r="73" fill="none" stroke="#E9F0F6" stroke-width="7" opacity="0.85"/>
+    <circle cx="1190" cy="746" r="20" fill="#E6EDF4"/>
+    <circle cx="1190" cy="746" r="10" fill="#8595A5"/>
+  </g>
+
+  <!-- 轮拱高光 -->
+  <path d="M356 728 C372 668 414 632 470 624 C526 632 568 668 584 728" fill="none" stroke="#F7FAFD" stroke-opacity="0.7" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1076 728 C1092 668 1134 632 1190 624 C1246 632 1288 668 1304 728" fill="none" stroke="#F7FAFD" stroke-opacity="0.7" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- 车底黑色侧裙 -->
+  <path d="M596 782 L1060 782 L1068 810 L588 810 Z" fill="#17222D"/>
+  <path d="M1328 782 L1428 778 L1420 806 L1330 812 Z" fill="#17222D"/>
+
+</svg>

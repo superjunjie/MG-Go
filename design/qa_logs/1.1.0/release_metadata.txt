@@ -1,0 +1,12 @@
+MG Go 1.1.0+3 QA evidence (2026-12-31, emulator-5554)
+package: com.mggo.assistant
+application-label: MG Go
+versionCode: 3
+versionName: 1.1.0
+minSdk: 26 / targetSdk: 36 / compileSdk: 36
+permissions: android.permission.INTERNET, com.mggo.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+release APK: 56,121,372 bytes
+sha256: bf4f2501f6262f75e06b6f285229c081b939f680eecb9265e9a99160e1fd7fbc
+debug APK: 162,951,543 bytes
+sha256: 826b3ebb789617b9244e03161b63356b1001f75e512aa7e3ab92bdfe3c40fee4
+signer: C=US, O=Android, CN=Android Debug (SHA-256 276ec16783e4f82a99a7953c06c6bb8b1a00a2cccd1916a2b657e35e067092f7)

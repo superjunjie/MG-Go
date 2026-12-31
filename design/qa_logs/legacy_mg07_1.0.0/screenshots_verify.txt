@@ -1,0 +1,27 @@
+截图目录：/Users/yanjunjie/codespace/awesome-project/mg07_assistant/design/screenshots（17 张 PNG）
+file                            size           bytes    mean    std  colors  md5        status
+----------------------------------------------------------------------------------------------------------------
+01-welcome.png                  1080x2400     394559    48.9   58.0    8338  27f0b2b4   OK
+02-welcome-login.png            1080x2400     385142    45.6   45.2    5682  05f96256   OK
+03-dashboard.png                1080x2400     324886    46.1   49.1    7434  b43c9df1   OK
+04-status.png                   1080x2400     272087    44.1   47.2    6752  c97d1bfd   OK
+05-energy-overview.png          1080x2400     245500    39.1   48.1    4360  25617875   OK
+06-energy-trend.png             1080x2400     228042    41.1   48.5    4788  757a6748   OK
+07-energy-distribution.png      1080x2400     247063    42.0   51.7    4709  87975b04   OK
+08-energy-driving.png           1080x2400     247031    39.2   49.2    4134  46fcc053   OK
+09-energy-charging.png          1080x2400     252609    38.7   48.0    4068  1d932728   OK
+10-energy-prev-month.png        1080x2400     245189    39.0   48.0    4396  d91cd0fb   OK
+11-records.png                  1080x2400     253422    39.5   46.3    4440  f4f81121   OK
+12-record-detail.png            1080x2400     251607    39.5   47.1    3065  464ffc1d   OK
+13-settings.png                 1080x2400     325355    43.3   49.1    5039  e533c1e4   OK
+14-settings-light.png           1080x2400     327633   239.8   30.8    4532  483da695   OK
+15-dashboard-light.png          1080x2400     332320   235.2   30.6    6026  f03e5360   OK
+16-energy-light.png             1080x2400     254786   242.1   27.4    3654  faad09b2   OK
+17-privacy-on-dashboard.png     1080x2400     331163   235.2   30.4    6050  12f049bc   OK
+
+MD5 唯一性：17 张截图、17 个唯一 MD5，无重复 ✓
+已写出 MD5 清单：/Users/yanjunjie/codespace/awesome-project/mg07_assistant/design/screenshots/md5.txt
+
+关键截图齐全（14/14）。
+
+RESULT: PASS

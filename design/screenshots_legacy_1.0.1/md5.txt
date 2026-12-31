@@ -1,0 +1,17 @@
+488882a3abcf90598adf4ee1885f2500  01-welcome.png
+8f195758f2fd036cbc66a7aef7bb89bc  02-welcome-login.png
+53d114f88cc9f72fd849d4b1ddc09e79  03-dashboard.png
+892c396e347909feed6388fa7bb4032c  04-status.png
+649c640ed2439b77ddabbc9842f040d5  05-energy-overview.png
+ce5315491149cade3a7e7d76c65a3c65  06-energy-trend.png
+95a2af932609b5711c04b94af38a3508  07-energy-distribution.png
+d562991af65d40be4a2e977bcf068d85  08-energy-driving.png
+6226712549e09c43720165281d33b785  09-energy-charging.png
+b5b84bce33dcbc45c0cb656a35fe0406  10-energy-prev-month.png
+4cb6fa5d56c03f54326232e238a1c8f5  11-records.png
+56b1f29874198192df7e9f12bad7fd3a  12-record-detail.png
+395213fe7b67a55d98ff7149d9e6a132  13-settings.png
+b1f33beb7503b732d86b5bd6c4f3fbbb  14-settings-light.png
+5c132f6ca63965b84cc4da2ba00b83d7  15-dashboard-light.png
+a993da660ac4a9c8287d1d75ee861e71  16-energy-light.png
+8ee312234649fc4dc01aeac4d72226a1  17-privacy-on-dashboard.png

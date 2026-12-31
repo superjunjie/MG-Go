@@ -1,0 +1,43 @@
+=== HOST ===
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+arm64
+cores=8 mem=16GB
+
+=== FLUTTER ===
+Flutter 3.50.4 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision fd84ba6db8 (12 days ago) • 2026-12-18 15:50:26 -0800
+Engine • hash 6aa67838bbe1e919781ec2a6ce134be17d726f7e (revision 9cd60c2018) (15 days ago) • 2026-12-15 23:03:13.000Z
+Tools • Dart 3.14.4 • DevTools 2.61.0
+
+=== JAVA ===
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+
+=== AVD/DEVICE ===
+AVD=mg07_api36 (legacy profile name; Android 16/API36 default arm64)
+16
+36
+arm64-v8a
+Physical size: 1080x2400
+Physical density: 420
+
+=== APK ARTIFACTS ===
+dist/app-debug.apk  size=162633757  md5=d5b9361b3e97da2b29a45b7fba2a3d77
+  sha256=6fbe0064e8553bc1fcfad661226ffb84b2b9cd512b0d0f551e8eee6fe84bad36
+dist/app-release.apk  size=55739174  md5=3b3a5adc36d1748197e42a9191b14831
+  sha256=95b75d414cdec3b9041ca298af87ca200db8127a9f4a50df629f947c7ba136c7
+
+=== APK BADGING (release) ===
+package: name='com.mggo.assistant' versionCode='2' versionName='1.0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='com.mggo.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'MG Go'
+application-icon-480:'res/BW.xml'
+application-icon-640:'res/BW.xml'
+application: label='MG Go' icon='res/BW.xml'
+launchable-activity: name='com.mggo.assistant.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'

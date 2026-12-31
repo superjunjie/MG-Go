@@ -1,0 +1,13 @@
+MG Go 1.2.0+4 QA evidence (2026-12-31, emulator-5554)
+package: com.mggo.assistant
+application-label: MG Go
+versionCode: 4
+versionName: 1.2.0
+minSdk: 26 / targetSdk: 36 / compileSdk: 36
+permissions: android.permission.INTERNET, com.mggo.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+release APK: 57,671,043 bytes
+sha256: d807860c83af246b5f12adf3cee0efabfab5a19603bcbe94e7e28eb736562252
+debug APK: 188,349,784 bytes
+sha256: 57a9cdca187b33198cf403336c6adc6b10d45b4fe14784739a891f858b54caa7
+icon: user-provided MG logo -> adaptive/legacy/round mipmaps + in-app MgGoMark
+screenshots: 16 x 1080x2400, unique md5 (design/screenshots/md5.txt)

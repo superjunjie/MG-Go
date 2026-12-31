@@ -1,0 +1,6 @@
+2026-12-31:
+flutter test --no-pub -> 250 passed, 0 failed.
+flutter analyze --no-pub --no-fatal-infos -> 0 error / 0 warning / 20 info.
+flutter test test/mg -> 75 passed (incl. mg_client_vehicle_image_test 14 passed).
+node --test web-verify/test.mjs -> 29 passed, 0 failed.
+node --check web-verify/server.mjs / lib/upstream.mjs / public/app.js -> OK.

@@ -1,0 +1,5 @@
+Release APK installed to emulator-5554 (adb install -r: Success).
+Cold start: am start -W -n com.mggo.assistant/.MainActivity -> Status ok, TotalTime 744ms, WaitTime 754ms.
+dumpsys package: versionCode=3 versionName=1.1.0.
+logcat (last 300 lines): no FATAL EXCEPTION / AndroidRuntime com.mggo / FlutterError.
+19 screenshots captured at 1080x2400 from the installed release APK (see design/screenshots/ and md5.txt).

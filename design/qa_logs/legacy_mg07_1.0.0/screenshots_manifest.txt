@@ -1,0 +1,17 @@
+01-welcome.png	design/screenshots/01-welcome.png	欢迎页（深色，示例入口 + 真实账号登录默认关闭）
+02-welcome-login.png	design/screenshots/02-welcome-login.png	欢迎页 · 真实账号登录展开（默认关闭，不请求网络）
+03-dashboard.png	design/screenshots/03-dashboard.png	总览（示例数据）：车辆卡 + 核心指标 + 快捷入口
+04-status.png	design/screenshots/04-status.png	车况：四轮胎压 / 座舱温度 / 门锁车窗后备箱 / 数据来源
+05-energy-overview.png	design/screenshots/05-energy-overview.png	能耗 · 总览：月份选择器 + 核心指标（示例数据）
+06-energy-trend.png	design/screenshots/06-energy-trend.png	能耗 · 趋势：每日电耗折线/柱状图
+07-energy-distribution.png	design/screenshots/07-energy-distribution.png	能耗 · 分布：分项环形图与占比
+08-energy-driving.png	design/screenshots/08-energy-driving.png	能耗 · 驾驶行为：里程/时长/平均车速/驾驶事件
+09-energy-charging.png	design/screenshots/09-energy-charging.png	能耗 · 充电行为：充电量/次数/时段分布
+10-energy-prev-month.png	design/screenshots/10-energy-prev-month.png	能耗 · 上一个月（月份切换生效，示例数据）
+11-records.png	design/screenshots/11-records.png	记录：同步步骤 + 原始响应记录列表
+12-record-detail.png	design/screenshots/12-record-detail.png	记录 · 脱敏 JSON 详情弹层
+13-settings.png	design/screenshots/13-settings.png	设置（深色）：账号与数据来源（页面顶部）
+14-settings-light.png	design/screenshots/14-settings-light.png	设置 · 外观切换为浅色（分段控件 + 说明）
+15-dashboard-light.png	design/screenshots/15-dashboard-light.png	总览 · 浅色主题
+16-energy-light.png	design/screenshots/16-energy-light.png	能耗 · 总览（浅色主题）
+17-privacy-on-dashboard.png	design/screenshots/17-privacy-on-dashboard.png	总览 · 隐私模式开启：车牌与 VIN 脱敏

@@ -1,0 +1,15 @@
+# Release APK 启动冒烟记录（emulator-5554，Android 16 / API 36，1080x2400）
+
+时间：2026-12-30 20:59（CST）
+APK：dist/app-release.apk（55,626,922 bytes，md5 f586365551309a0be0050dc0b94ff25c，AOT release，debug 证书 v2 签名）
+
+步骤与结果：
+1. `adb install -r -t dist/app-release.apk` → Success
+2. `adb shell pm clear com.mg07.assistant` → Success
+3. `adb logcat -c`；`adb shell am start -W -n com.mg07.assistant/.MainActivity` → Status: ok，TotalTime: 447ms（debug 版冷启动 1754–2369ms）
+4. 等待 uiautomator 文本「用示例数据预览」出现（位置 540,1787）→ 截图 design/qa_logs/release_smoke_01_welcome.png（394,596 bytes）
+5. 点击「用示例数据预览」→ 等待「剩余电量」出现 → 截图 design/qa_logs/release_smoke_02_dashboard.png（324,905 bytes）
+6. UI dump 核对：总览页标题「总览 / 示例数据 / 示例数据 · 最后同步 12-30 20:55」、示例提示条、车辆卡「示例数据 / 车主 / 切换车辆 / MG07 620 长续航版 / 沪A·D0707 / VIN LSJDEM07A0A000001 / 78% / 486km / 在线 / 已锁车 / 未充电」、核心指标（剩余电量 78%、剩余续航 486km、累计里程 12,486km、平均电耗 14.2kWh/100km）、底部五 Tab 均可见。
+7. `adb logcat -d -v time flutter:V AndroidRuntime:E *:S > design/qa_logs/release_smoke_logcat.txt`：仅 1 条 Impeller OpenGLES 初始化日志；grep FATAL|Exception|RenderFlex|overflow 命中 0 次。
+
+结论：release AOT 产物可安装、可冷启动、可进入示例模式并展示总览；无崩溃/无布局溢出日志。

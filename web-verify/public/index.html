@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MG Go 本机网页验证台 · 只读协议逐步验证</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span>07</span></div>
+          <div class="brand-text">
+            <p class="eyebrow">MG GO · LOCAL PROTOCOL LAB</p>
+            <h1>MG Go 本机网页验证台</h1>
+            <p class="subtitle">只读协议逐步验证 · 定位登录字段与链路问题 · 仅监听 127.0.0.1</p>
+          </div>
+        </div>
+        <div class="hero-status">
+          <span class="pill pill-phase" id="phase-label">阶段：未开始</span>
+          <span class="pill pill-attempts" id="attempts-badge">登录机会 1 / 1</span>
+          <button class="btn btn-ghost btn-small" id="refresh-state-btn" type="button">刷新状态</button>
+        </div>
+      </div>
+
+      <div class="config-chips" id="config-chips" aria-label="当前配置摘要"></div>
+
+      <nav class="steps" id="steps" aria-label="验证步骤进度">
+        <div class="step" data-step="login">
+          <span class="step-index">01</span><span class="step-name">登录</span><span class="step-state">未执行</span>
+        </div>
+        <div class="step" data-step="exchange">
+          <span class="step-index">02</span><span class="step-name">令牌交换</span><span class="step-state">未执行</span>
+        </div>
+        <div class="step" data-step="vehicles">
+          <span class="step-index">03</span><span class="step-name">车辆</span><span class="step-state">未执行</span>
+        </div>
+        <div class="step" data-step="status">
+          <span class="step-index">04</span><span class="step-name">车况</span><span class="step-state">未执行</span>
+        </div>
+        <div class="step" data-step="energy">
+          <span class="step-index">05</span><span class="step-name">能耗</span><span class="step-state">未执行</span>
+        </div>
+      </nav>
+    </header>
+
+    <section class="banner banner-warn" role="note" aria-label="真实登录安全提示">
+      <div class="banner-icon" aria-hidden="true">!</div>
+      <div class="banner-body">
+        <strong>真实登录前请确认</strong>
+        <p>
+          真实登录<strong>可能挤掉同一账号的手机 MG Live</strong>，请先退出并关闭手机 App；仅使用<strong>本人账号</strong>；
+          本工具<strong>只读</strong>、不包含任何控车/写接口；每次启动服务最多<strong>只发 1 次 loginV2 真实请求</strong>（无论成败，失败不自动重试、不自动换字段）；
+          登录密码只从当前浏览器提交到本机 127.0.0.1 服务，不落盘、不写敏感日志；风险自担。
+        </p>
+      </div>
+    </section>
+
+    <main class="grid">
+      <!-- 01 登录 -->
+      <section class="card span-7" id="login-card" aria-labelledby="login-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">STEP 01 · BANMA LOGIN</p>
+            <h2 id="login-title">登录 <span class="mono">loginV2</span></h2>
+          </div>
+          <span class="badge badge-pending" id="login-badge">未执行</span>
+        </header>
+        <p class="card-desc">
+          默认登录体使用账号字段 <code>mobile</code>（<strong>不是</strong> <code>mobilePhone</code>）；<code>nonce</code> 自动追加。
+          可用「兼容候选字段」或自定义模板进一步排查。登录步骤单独执行，成功后仍需手动点击「令牌交换」。
+        </p>
+        <div class="form-grid">
+          <label class="field">
+            <span>手机号</span>
+            <input id="login-phone" type="tel" inputmode="tel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入本人 MG Live 注册手机号" maxlength="32">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="login-password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="仅提交到本机服务，不落盘不写日志" maxlength="128">
+          </label>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>账号字段变体</span>
+            <select id="login-variant" aria-describedby="login-variant-hint"></select>
+          </label>
+          <div class="field field-note">
+            <span>当前变体说明</span>
+            <p id="login-variant-hint" class="hint">默认 mobile；兼容候选字段会同时发送多个字段，仅用于排查。</p>
+          </div>
+        </div>
+        <div class="custom-wrap hidden" id="login-custom-wrap">
+          <label class="field">
+            <span>自定义 JSON 模板</span>
+            <textarea id="login-custom-json" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          </label>
+          <p class="hint">
+            占位符（请放在 JSON 字符串引号内）：<code>{{phone}}</code> <code>{{password}}</code> <code>{{deviceId}}</code> <code>{{nonce}}</code>；
+            未包含 <code>nonce</code> 键时会自动追加。账号字段仍建议使用 <code>"mobile"</code>。
+          </p>
+        </div>
+        <div class="consent-wrap">
+          <label class="consent">
+            <input type="checkbox" id="login-allow">
+            <span>允许本次真实登录（我已知晓可能挤掉手机 MG Live；仅使用本人账号；只读；风险自担）</span>
+          </label>
+          <p class="hint" id="login-attempts-note">剩余登录机会：1 / 1。每次启动服务最多 1 次 loginV2 请求。</p>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="login-btn" type="button" disabled>登录（发送 1 次真实 loginV2）</button>
+          <span class="hint">不自动重试 · 不自动切换字段 · 用掉后需重启服务</span>
+        </div>
+        <div class="result-area" id="login-result" aria-live="polite"></div>
+      </section>
+
+      <!-- 02 令牌交换 -->
+      <section class="card span-5" id="exchange-card" aria-labelledby="exchange-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">STEP 02 · TOKEN EXCHANGE</p>
+            <h2 id="exchange-title">令牌交换 <span class="mono">getOutSideServiceToken</span></h2>
+          </div>
+          <span class="badge badge-pending" id="exchange-badge">未执行</span>
+        </header>
+        <p class="card-desc">
+          使用上一步内存中的 <code>loginToken</code> 换取 <code>swapToken</code> / <code>saicUserId</code> / <code>zoneAccessToken</code>。
+          令牌仅保存在 Node 进程内存；页面只显示是否存在、长度与前缀掩码。
+        </p>
+        <div class="form-grid single">
+          <label class="field">
+            <span>交换请求变体</span>
+            <select id="exchange-variant"></select>
+          </label>
+        </div>
+        <div class="custom-wrap hidden" id="exchange-custom-wrap">
+          <label class="field">
+            <span>自定义 JSON 模板</span>
+            <textarea id="exchange-custom-json" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          </label>
+          <p class="hint">
+            占位符（请放在引号内）：<code>{{loginToken}}</code> <code>{{deviceId}}</code> <code>{{nonce}}</code>；未包含 <code>nonce</code> 时自动追加。
+          </p>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-secondary" id="exchange-btn" type="button" disabled>执行令牌交换</button>
+          <span class="hint" id="exchange-note">需先完成登录步骤</span>
+        </div>
+        <div class="token-list" id="exchange-tokens" aria-label="令牌取得情况"></div>
+        <div class="result-area" id="exchange-result" aria-live="polite"></div>
+      </section>
+
+      <!-- 03 车辆 -->
+      <section class="card span-5" id="vehicles-card" aria-labelledby="vehicles-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">STEP 03 · VEHICLES</p>
+            <h2 id="vehicles-title">车辆列表</h2>
+          </div>
+          <span class="badge badge-pending" id="vehicles-badge">未执行</span>
+        </header>
+        <p class="card-desc">
+          先请求旧版 <code>findBoundVehicleList</code>（返回空或失败时自动回退）；再请求 Zone <code>currentVehicle</code>。
+          车辆 VIN 仅部分遮罩展示，完整 VIN 只保留在服务端内存中用于后续只读请求。
+        </p>
+        <div class="actions-row">
+          <button class="btn btn-secondary" id="vehicles-btn" type="button" disabled>查询车辆列表</button>
+          <span class="hint" id="vehicles-note">需先完成令牌交换</span>
+        </div>
+        <div class="vehicle-list" id="vehicles-list" role="radiogroup" aria-label="选择车辆"></div>
+        <div class="result-area" id="vehicles-result" aria-live="polite"></div>
+        <div class="actions-row image-actions">
+          <button class="btn btn-secondary" id="vehicle-image-btn" type="button" disabled>读取车图资源</button>
+          <span class="hint" id="vehicle-image-note">需先查询车辆列表并选择车辆</span>
+        </div>
+        <p class="card-desc image-desc">
+          只读调用旧版 <code>vehicle/2.0/getImgResourceByVinWithOstype</code>，返回 OSS 上的 <code>carbody-img/*.zip</code> 链接；
+          不会下载或解压资源包。链接仅在本机页面展示，可用于查看官方车型图。
+        </p>
+        <div class="result-area" id="vehicle-image-result" aria-live="polite"></div>
+      </section>
+
+      <!-- 04 车况 -->
+      <section class="card span-7" id="status-card" aria-labelledby="status-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">STEP 04 · VEHICLE STATUS</p>
+            <h2 id="status-title">车况 <span class="mono">queryMappingData</span></h2>
+          </div>
+          <span class="badge badge-pending" id="status-badge">未执行</span>
+        </header>
+        <p class="card-desc">
+          使用当前选中车辆请求新版 Zone 车况，请求体为 <code>{"vin":"..."}</code>，返回完整 envelope。
+          下方为轻量提取的常见字段；字段缺失会显示「未识别」，完整内容请看脱敏原始响应。
+        </p>
+        <div class="actions-row">
+          <button class="btn btn-secondary" id="status-btn" type="button" disabled>查询当前车辆车况</button>
+          <span class="hint" id="status-vehicle-label">尚未选择车辆</span>
+        </div>
+        <div class="metric-grid" id="status-metrics"></div>
+        <div class="result-area" id="status-result" aria-live="polite"></div>
+      </section>
+
+      <!-- 05 能耗 -->
+      <section class="card span-12" id="energy-card" aria-labelledby="energy-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">STEP 05 · ENERGY / DRIVING / CHARGING</p>
+            <h2 id="energy-title">能耗与行为分析（六个只读接口）</h2>
+          </div>
+          <span class="badge badge-pending" id="energy-badge">未执行</span>
+        </header>
+        <p class="card-desc">
+          六个接口可逐项点击，也可「全部依次执行」（不自动重试）：config / accumulate 为 GET；summary / trend / driving / charging 为 POST，
+          请求体 <code>{"vin","code":"NHSJ","mm":"YYYYMM","pt":"YYYY-MM-DDTHH:mm:ss"}</code>。
+          <code>charging</code> <strong>永不传</strong> <code>isAiSmartDriving</code>。
+          <code>pt</code> 留空时自动推导：当前月取当前本地时间，历史月取月末 23:59:59。
+        </p>
+        <div class="energy-controls">
+          <label class="field field-inline">
+            <span>月份</span>
+            <input id="energy-month" type="month" autocomplete="off">
+          </label>
+          <button class="btn btn-secondary" id="energy-all-btn" type="button" disabled>全部依次执行</button>
+          <span class="hint" id="energy-note">需先查询车辆列表并选择车辆</span>
+        </div>
+        <div class="energy-grid" id="energy-grid"></div>
+      </section>
+
+      <!-- 诊断摘要 -->
+      <section class="card span-12" id="diagnostics-card" aria-labelledby="diagnostics-title">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">DIAGNOSTICS · REDACTED</p>
+            <h2 id="diagnostics-title">诊断摘要 <span class="badge badge-neutral">已脱敏</span></h2>
+          </div>
+          <div class="actions-row actions-row-tight">
+            <button class="btn btn-ghost btn-small" id="copy-diagnosis-btn" type="button">复制诊断摘要</button>
+            <button class="btn btn-ghost btn-small" id="reset-btn" type="button">清空会话与车辆</button>
+          </div>
+        </header>
+        <p class="card-desc">
+          适合复制给协作者定位问题。已隐藏 token / 密码 / sign / cookie 并部分遮罩 VIN / 手机号；诊断摘要不包含完整凭据。
+          「清空会话与车辆」<strong>不会返还登录次数</strong>；如需再次登录请重启服务。
+        </p>
+        <pre class="diagnosis" id="diagnosis-text">加载中…</pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>本工具为非官方只读协议验证台，与上汽集团 / 名爵 / 斑马 / 零束无关联或背书；仅用于验证本人账号的只读数据链路。</p>
+      <p>会话与令牌仅存于本机 Node 进程内存，不落盘、不写敏感日志（终端仅输出方法/路径/状态）；按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 退出即清空。页面不引用任何外部字体、脚本、图片或 CDN。</p>
+    </footer>
+  </div>
+  <div class="toast-region" id="toast" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

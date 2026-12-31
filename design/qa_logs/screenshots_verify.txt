@@ -1,0 +1,27 @@
+截图目录：/Users/yanjunjie/codespace/awesome-project/mg_go/design/screenshots（17 张 PNG）
+file                            size           bytes    mean    std  colors  md5        status
+----------------------------------------------------------------------------------------------------------------
+01-welcome.png                  1080x2400     396639    48.1   57.0    8165  488882a3   OK
+02-welcome-login.png            1080x2400     384063    45.6   45.2    5696  8f195758   OK
+03-dashboard.png                1080x2400     326239    46.1   49.1    7454  53d114f8   OK
+04-status.png                   1080x2400     272979    44.2   47.2    6783  892c396e   OK
+05-energy-overview.png          1080x2400     246873    39.1   48.1    4394  649c640e   OK
+06-energy-trend.png             1080x2400     230180    41.1   48.6    4819  ce531549   OK
+07-energy-distribution.png      1080x2400     249333    42.0   51.7    4740  95a2af93   OK
+08-energy-driving.png           1080x2400     249293    39.2   49.3    4161  d562991a   OK
+09-energy-charging.png          1080x2400     254273    38.7   48.0    4101  62267125   OK
+10-energy-prev-month.png        1080x2400     247226    39.0   48.0    4430  b5b84bce   OK
+11-records.png                  1080x2400     255305    39.5   46.3    4467  4cb6fa5d   OK
+12-record-detail.png            1080x2400     253362    39.5   47.1    3103  56b1f298   OK
+13-settings.png                 1080x2400     327968    43.3   49.1    5076  395213fe   OK
+14-settings-light.png           1080x2400     330355   239.8   30.7    4557  b1f33beb   OK
+15-dashboard-light.png          1080x2400     333663   235.2   30.6    6068  5c132f6c   OK
+16-energy-light.png             1080x2400     257132   242.1   27.4    3691  a993da66   OK
+17-privacy-on-dashboard.png     1080x2400     332848   235.2   30.4    6090  8ee31223   OK
+
+MD5 唯一性：17 张截图、17 个唯一 MD5，无重复 ✓
+已写出 MD5 清单：/Users/yanjunjie/codespace/awesome-project/mg_go/design/screenshots/md5.txt
+
+关键截图齐全（14/14）。
+
+RESULT: PASS

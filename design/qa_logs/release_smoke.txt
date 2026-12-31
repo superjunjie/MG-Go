@@ -1,0 +1,18 @@
+# Release APK 启动冒烟记录 — MG Go 1.0.1+2（新包 com.mggo.assistant）
+
+时间：2026-12-30 22:07（CST）
+APK：dist/app-release.apk（55,739,174 bytes，md5 3b3a5adc36d1748197e42a9191b14831，sha256 95b75d414cdec3b9041ca298af87ca200db8127a9f4a50df629f947c7ba136c7）
+设备：emulator-5554（Android 16 / API 36，1080×2400）；安装前已 `adb uninstall com.mg07.assistant`。
+
+步骤与结果：
+1. `adb install -r -t dist/app-release.apk` → Success
+2. `adb shell pm clear com.mggo.assistant` → Success
+3. `adb logcat -c`；`adb shell am start -W -n com.mggo.assistant/.MainActivity` → Status: ok，TotalTime: 406ms
+4. 等待 uiautomator 文本「用示例数据预览」（540,1776）→ 截图 release_smoke_01_welcome.png（396,722 bytes）；欢迎页品牌为「MG GO / MG Go / v1.0.1」
+5. 点击「用示例数据预览」→ 等待「剩余电量」→ 截图 release_smoke_02_dashboard.png（326,496 bytes）
+6. UI dump 核对：总览页「总览 / 示例数据 / 示例数据 · 最后同步 12-30 22:03」，示例提示条、车辆卡（示例数据 / MG07 620 长续航版 / 沪A·D0707 / VIN LSJDEM07A0A000001 / 78% / 486km / 在线 / 已锁车 / 未充电）、核心指标、底部五 Tab 均可见。
+7. `adb logcat -d -v time flutter:V AndroidRuntime:E *:S` → release_smoke_logcat.txt：仅 1 条 Impeller OpenGLES 初始化；FATAL|Exception|RenderFlex|overflow 命中 0。
+8. 应用抽屉截图 launcher_icon.png：新「GO」图标正常显示，应用名「MG Go」。
+9. `dumpsys package com.mggo.assistant` → versionName=1.0.1、versionCode=2、minSdk=26、targetSdk=36。
+
+结论：MG Go release AOT 产物可安装、可冷启动、可进入示例模式并展示总览；品牌与图标均为新版；无崩溃/无布局溢出日志。

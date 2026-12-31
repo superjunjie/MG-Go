@@ -1,0 +1,38 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.idea/
+.vscode/
+*.log
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties
+android/keystore/
+*.jks
+*.keystore
+
+# macOS / temp
+.DS_Store
+**/.DS_Store
+
+# Local secrets / real capture data — never commit
+.local/
+*.real.json
+.env
+.env.*
+
+# QA runtime logs
+/tool/logs/
+/dist/*.json
+
+# Build artifacts / delivered APKs (kept on disk)
+/dist/

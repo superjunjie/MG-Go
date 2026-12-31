@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MG Go · 高德足迹本机验证台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">MG</div>
+      <div>
+        <p class="eyebrow">MG GO · AMAP FOOTPRINT LAB</p>
+        <h1>高德足迹本机验证台</h1>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill" id="phase-pill">启动中…</span>
+      <button class="btn ghost" id="refresh-btn" type="button">刷新状态</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>仅本机 · 扫码授权 · 不保存密码</strong>
+      <p>二维码来自本机无头 Chrome 打开的高德官网登录弹窗；请用手机 <b>高德地图 APP</b> 扫码并在手机上确认登录。Cookie 只在本机 Chrome 临时目录与 Node 内存中，不回传浏览器、不写日志、不写入仓库；关闭本服务即清除会话。高德个人足迹接口未公开，本页用于验证登录态与可用数据。</p>
+    </section>
+
+    <section class="grid two">
+      <article class="card qr-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">STEP 01</p>
+            <h2>扫码登录高德账号</h2>
+          </div>
+          <span class="pill soft" id="qr-state">等待二维码</span>
+        </div>
+        <div class="qr-wrap" id="qr-wrap">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <div class="spinner"></div>
+            <p id="qr-placeholder-text">正在打开高德官网生成二维码…</p>
+          </div>
+          <img id="qr-img" alt="高德登录二维码" hidden>
+        </div>
+        <p class="qr-text" id="qr-text">请使用高德地图 APP 扫码登录</p>
+        <div class="actions">
+          <button class="btn" id="regenerate-btn" type="button">重新生成二维码</button>
+          <button class="btn ghost" id="logout-btn" type="button">清除会话</button>
+        </div>
+        <p class="hint">若二维码过期或扫不出来，点「重新生成二维码」。登录成功后登录态会自动变为「已登录」。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">SESSION</p>
+            <h2>当前登录态</h2>
+          </div>
+          <span class="pill soft" id="session-state">未登录</span>
+        </div>
+        <dl class="kv">
+          <div><dt>阶段</dt><dd id="kv-phase">—</dd></div>
+          <div><dt>账号</dt><dd id="kv-user">尚未登录</dd></div>
+          <div><dt>高德 Cookie</dt><dd id="kv-cookies">—</dd></div>
+          <div><dt>最近检查</dt><dd id="kv-check">—</dd></div>
+          <div><dt>登录时间</dt><dd id="kv-login-at">—</dd></div>
+        </dl>
+        <div class="error-box" id="state-error" hidden></div>
+        <p class="hint" id="state-note">登录后，本页会显示 Cookie 名称（不显示值）并解锁下方探测接口。</p>
+      </article>
+    </section>
+
+    <section class="card" id="probe-card">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">STEP 02</p>
+          <h2>登录后：高德数据探测</h2>
+        </div>
+        <span class="pill soft">需已登录</span>
+      </div>
+      <p class="desc">先验证登录态是否生效，再探测高德网页版已知接口。高德官网的「历史记录」是搜索/路线规划历史，不等于「足迹人生」里的历史导航轨迹；后者接口尚未公开确认，确认后会把路径加到这里。</p>
+      <div class="actions wrap">
+        <button class="btn" data-probe="check" type="button" disabled>检查登录态</button>
+        <button class="btn" data-history="search" type="button" disabled>读取搜索历史</button>
+        <button class="btn" data-history="route" type="button" disabled>读取路线历史</button>
+      </div>
+      <div class="probe-row">
+        <label for="probe-url">自定义 GET 探测（仅 *.amap.com / *.gaode.com）</label>
+        <div class="input-row">
+          <input id="probe-url" type="text" value="/service/getHistory?type=301" spellcheck="false" autocomplete="off">
+          <button class="btn secondary" id="probe-btn" type="button" disabled>发送</button>
+        </div>
+        <p class="hint">例如：<code>/service/getHistory?type=301</code>、<code>/service/fav/...</code>。只允许 GET，响应会脱敏并限制长度。</p>
+      </div>
+      <div class="result-box" id="probe-result" hidden>
+        <div class="result-head"><span id="probe-title">探测结果</span><button class="btn tiny ghost" data-copy="#probe-json" type="button">复制 JSON</button></div>
+        <pre id="probe-json"></pre>
+      </div>
+    </section>
+
+    <section class="card" id="share-card">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">STEP 03 · 可立即验证</p>
+          <h2>行程报告分享链接导入</h2>
+        </div>
+        <span class="pill soft">不需要登录</span>
+      </div>
+      <p class="desc">在高德地图 APP 的足迹/导航记录里点开一条行程 → 分享 → 复制链接（<code>surl.amap.com/…</code> 或行程报告页链接）。本机服务会解析 <code>urlParameter</code>，调用高德公开分享接口还原路线，并识别导航类型（2=驾车、9=摩托车等）。这是官方分享页同款路径，不依赖账号 Cookie。</p>
+      <div class="input-row">
+        <input id="share-url" type="url" placeholder="粘贴高德行程分享链接，例如 https://surl.amap.com/…" spellcheck="false" autocomplete="off">
+        <button class="btn" id="share-btn" type="button">验证并还原</button>
+      </div>
+      <p class="hint">注意：高德分享链接通常有有效期；过期会提示 <code>url expired</code>，请重新在高德 APP 里分享一条新的行程。路线点坐标仅在本机响应中展示，不落盘。</p>
+      <div class="result-box" id="share-result" hidden>
+        <div class="result-head"><span id="share-title">分享链接结果</span><button class="btn tiny ghost" data-copy="#share-json" type="button">复制 JSON</button></div>
+        <div class="summary" id="share-summary"></div>
+        <pre id="share-json"></pre>
+      </div>
+    </section>
+
+    <section class="card muted-card">
+      <h2>为什么先做这个验证台？</h2>
+      <ul>
+        <li><b>API Key 不够</b>：高德开放平台 Key 只能做地图/路径规划/地理编码，不能读取个人足迹；它只用于后续把轨迹画在地图上。</li>
+        <li><b>没有 OAuth 授权</b>：高德不提供“授权第三方读取我的足迹”的开放 scope。</li>
+        <li><b>扫码登录可行</b>：本页验证高德网页扫码登录与会话能否用于读取个人数据；同时准备“分享链接还原”作为已验证的保底方案。</li>
+        <li><b>车机数据</b>：车机高德需与手机高德登录同一账号并开启手车互联，足迹才会同步到账号。</li>
+      </ul>
+      <p class="hint">成功登录并探测后，把页面结果（脱敏 JSON）反馈即可继续确定“足迹人生”接口与导航类型筛选规则。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MG Go · 高德足迹本机验证台 · 仅监听 127.0.0.1 · 数据仅用于本人行程记录，不对外分发</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
