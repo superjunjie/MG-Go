@@ -1,5 +1,7 @@
 # MG07 `queryMappingData` 车况字段字典与有效字段提取
 
+> 面向开发者的整体接入指南（登录、令牌交换、请求/响应示例与能耗接口）见 [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md)；本文是车况字段的完整字典。
+
 > 适用车型：**MG07（国内版，纯电，斑马 / Z-One 车联网平台）**。
 >
 > 接口：`POST https://app-vc.z-onesoft.com/biz/cvl/digitalMapping/queryMappingData`

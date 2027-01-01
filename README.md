@@ -152,7 +152,16 @@ design/screenshots_legacy_1.1.0/  # v1.1.0 截图归档
 web-verify/                       # 本地网页验证台
 ```
 
-更多文档：[docs/QA_REPORT.md](docs/QA_REPORT.md)、[docs/DESIGN.md](docs/DESIGN.md)、[docs/VERIFICATION.md](docs/VERIFICATION.md)、[docs/QUERY_MAPPING_DATA_FIELDS.md](docs/QUERY_MAPPING_DATA_FIELDS.md)、[docs/AMAP_FOOTPRINT_RESEARCH.md](docs/AMAP_FOOTPRINT_RESEARCH.md)、[docs/PROTOCOL.md](docs/PROTOCOL.md)、[docs/WEB_VERIFY.md](docs/WEB_VERIFY.md)、[docs/DATA_MODEL.md](docs/DATA_MODEL.md)、[docs/STORAGE.md](docs/STORAGE.md)。
+## 开发者文档
+
+**准备继续开发或二次实现 MG 行车助手，请从这里开始：**
+
+- **[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)** — 开发者总指南：密码登录、令牌交换、Banma/Zone 签名、车辆与车况、六个能耗接口的入参/响应、`queryMappingData` 响应参数详解、错误码与刷新重试、实测边界、高德研究结论、验证台与常见坑。
+- **[docs/README.md](docs/README.md)** — 全部文档索引与推荐阅读顺序。
+- [docs/QUERY_MAPPING_DATA_FIELDS.md](docs/QUERY_MAPPING_DATA_FIELDS.md) — 149 个车况字段逐项字典与官方枚举。
+- [docs/PROTOCOL.md](docs/PROTOCOL.md) — 完整协议契约。
+
+其余文档：[docs/QA_REPORT.md](docs/QA_REPORT.md)、[docs/DESIGN.md](docs/DESIGN.md)、[docs/VERIFICATION.md](docs/VERIFICATION.md)、[docs/AMAP_FOOTPRINT_RESEARCH.md](docs/AMAP_FOOTPRINT_RESEARCH.md)、[docs/WEB_VERIFY.md](docs/WEB_VERIFY.md)、[docs/DATA_MODEL.md](docs/DATA_MODEL.md)、[docs/STORAGE.md](docs/STORAGE.md)、[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 高德足迹行程（验证中）
 

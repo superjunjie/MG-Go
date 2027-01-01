@@ -1,5 +1,7 @@
 # MG 只读协议层说明（PROTOCOL；在 MG07 上完成真实账号核对）
 
+> 面向其他开发者的总览、入参/响应示例与关键字段解读见 [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md)；本文保留完整协议契约与边界。
+
 > 状态（2026-12-30）：**协议层已实现，离线测试通过；用户本人授权账号经本机 `web-verify` 真实只读验证成功** —— `loginV2`（默认登录体 `mobile/password/...`）→ `getOutSideServiceToken` → 旧版车辆列表失败后回退 Zone `currentVehicle` → `queryMappingData` → 六个能耗接口全部 HTTP 200（能耗 `code=200`）。车况/能耗字段映射已按真实响应更新；**App 内真实账号 UI 端到端与其它 MG 车型仍待复测**。
 > **车图资源接口（`fetchVehicleImageResource`，旧版 mp `getImgResourceByVinWithOstype`）已实现并通过离线 Mock 测试；2026-12-31 真实账号实测返回 HTTP 200 / `err_resp.code=14106`（无 `data.url`），同会话旧版 `findBoundVehicleList` 返回 `14102`**。疑为旧版 mp 接口需要 mp 网关登录 token（如短信登录）而非 `swapToken`，当前 App 未实现；因此官方车图未取得，首页使用原创车图（详见 §4.6 与 §8.2 第 13 条）。
 > 真实登录必须由用户在设备上显式勾选风险确认后手动发起；本仓库不包含任何真实账号、真实 VIN、真实令牌或真实响应；验证会话只存在于 web-verify 的 Node 内存，已随进程重启清空。
